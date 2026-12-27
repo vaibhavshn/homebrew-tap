@@ -4,10 +4,10 @@ cask "keymonk" do
   headers = ["Accept: application/octet-stream"]
   headers << "Authorization: Bearer #{token}" unless token.empty?
 
-  version "0.7.0"
-  sha256 "0eaaede44e78dcf9082e3a77731f4159b52e7a3b2d0a59047992ea5ef90d9389"
+  version "0.8.0"
+  sha256 "526c02081d0a99a6e9ffd6edc9b8fb9450a32331866ae68b3efde7424cfd3d3b"
 
-  url "https://api.github.com/repos/vaibhavshn/keymonk/releases/assets/952446639",
+  url "https://api.github.com/repos/vaibhavshn/keymonk/releases/assets/952648708",
       header: headers
   name "Keymonk"
   desc "Keyboard shortcuts for opening apps and doing things"
