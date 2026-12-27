@@ -4,10 +4,10 @@ cask "keymonk" do
   headers = ["Accept: application/octet-stream"]
   headers << "Authorization: Bearer #{token}" unless token.empty?
 
-  version "0.5.0"
-  sha256 "167ddd7bdd036477daf2b692d5ec8dabfa4d1c2e8eff2318148969bfc94dbb0c"
+  version "0.6.0"
+  sha256 "2170c2ebb3d140cf077d84b0bc82d12c42930d362d0bfab8d3d32b6c224de8d3"
 
-  url "https://api.github.com/repos/vaibhavshn/keymonk/releases/assets/951878936",
+  url "https://api.github.com/repos/vaibhavshn/keymonk/releases/assets/952116322",
       header: headers
   name "Keymonk"
   desc "Keyboard shortcuts for opening apps and doing things"
@@ -18,6 +18,11 @@ cask "keymonk" do
   depends_on arch: :arm64
 
   app "Keymonk.app"
+
+  # Keymonk isn't notarized, so macOS would warn about the download the first time it opens.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Keymonk.app"], must_succeed: false
+  end
 
   uninstall quit: "app.keymonk.Keymonk"
 
